@@ -1,0 +1,37 @@
+@if (isVisible() && message() !== null) {
+  <div class="fixed bottom-8 right-8 z-100 w-full max-w-sm overflow-hidden bg-white border border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-2xl animate-in slide-in-from-right-10 duration-300">
+    
+    @if(type() === 'success'){
+
+        <div class="h-1 w-full bg-linear-to-r from-green-200 via-green-400 to-green-700"></div>
+    }@else{
+        <div class="h-1 w-full bg-linear-to-r from-red-200 via-red-400 to-red-700"></div>
+
+    }
+
+    <div class="flex items-center p-5 space-x-4">
+      <div class="flex items-center justify-center shrink-0 w-12 h-12 rounded-xl bg-teal-50 text-teal-600">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      
+      <div class="flex-1">
+        <div class="text-sm font-semibold text-slate-800 leading-tight">
+          {{ message() }}
+        </div>
+      </div>
+      
+      <button 
+        type="button"
+        (click)="isVisible.set(false)" 
+        class=" cursor-pointer inline-flex items-center justify-center shrink-0 w-8 h-8 text-slate-400 transition-all bg-transparent rounded-lg hover:text-slate-600 hover:bg-slate-100 focus:outline-none group"
+        aria-label="Close"
+      >
+        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+}

@@ -1,0 +1,118 @@
+<div class="max-w-4xl mx-auto p-6 md:p-10 animate-in fade-in duration-500">
+  <button
+    (click)="back()"
+    class="cursor-pointer group mb-8 flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+  >
+    <svg
+      class="  w-5 h-5 transition-transform group-hover:-translate-x-1"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 19l-7-7m0 0l7-7m-7 7h18"
+      ></path>
+    </svg>
+    Back to Dashboard
+  </button>
+
+  @if (job() !== null) {
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-50/50 border-b border-slate-200 p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+              {{ job()?.companyName }}
+            </h2>
+            <p class="text-lg font-medium text-slate-500 mt-1">
+              {{ job()?.role }}
+            </p>
+          </div>
+
+          <span
+            class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider"
+            [ngClass]="{
+              'bg-slate-100 text-slate-600': job()?.status === 'wishlist',
+              'bg-blue-100 text-blue-700': job()?.status === 'applied',
+              'bg-purple-100 text-purple-700': job()?.status === 'interview',
+              'bg-emerald-100 text-emerald-700': job()?.status === 'offer',
+            }"
+          >
+            <span
+              class="w-2 h-2 rounded-full mr-2"
+              [ngClass]="{
+                'bg-slate-400': job()?.status === 'wishlist',
+                'bg-blue-500': job()?.status === 'applied',
+                'bg-purple-500': job()?.status === 'interview',
+                'bg-emerald-500': job()?.status === 'offer',
+              }"
+            ></span>
+            {{ job()?.status }}
+          </span>
+        </div>
+      </div>
+
+      <div class="p-8">
+        <dl class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+          <div class="border-l-2 border-slate-100 pl-4">
+            <dt class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              Date Applied
+            </dt>
+       @if(job()?.dateOfApplied) {
+            <dd class="text-slate-700 font-medium">
+              {{ job()?.dateOfApplied | date: 'longDate' }}
+            </dd>
+       } @else {
+            <dd class="text-slate-500 italic">No applied date provided.</dd>
+       }
+          </div>
+
+          <div class="border-l-2 border-slate-100 pl-4">
+            <dt class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              Job Listing
+            </dt>
+            @if(job()?.jobUrl) {
+            <dd>
+              <a
+                [href]="job()?.jobUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center text-teal-600 hover:text-teal-700 font-semibold transition-colors truncate max-w-full"
+              >
+                View Posting
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  ></path>
+                </svg>
+              </a>
+            </dd>
+          }@else{
+            <dd class="text-slate-500 italic">No job listing URL provided.</dd>
+          }
+          </div>
+
+          <div class="md:col-span-2 bg-slate-50 rounded-xl p-6">
+            <dt class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+              Notes & Details
+            </dt>
+            <dd class="text-slate-600 leading-relaxed whitespace-pre-wrap">
+              {{ job()?.notes || 'No additional notes provided for this application.' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  } @else {
+    <div class="bg-red-50 font-semibold rounded-lg text-red-800 border-red-500 px-3 py-2">
+      No job found
+    </div>
+  }
+</div>

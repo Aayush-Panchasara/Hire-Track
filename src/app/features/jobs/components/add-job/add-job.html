@@ -1,0 +1,157 @@
+<div class="max-w-2xl mx-auto p-6 md:p-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <button
+    (click)="back()"
+    class="cursor-pointer group mb-8 flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+  >
+    <svg
+      class="w-5 h-5 transition-transform group-hover:-translate-x-1"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 19l-7-7m0 0l7-7m-7 7h18"
+      ></path>
+    </svg>
+    Back to Dashboard
+  </button>
+
+  <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+    <div class="bg-slate-50 border-b border-slate-200 p-6 px-8">
+      <h2 class="text-xl font-bold text-slate-800">Add New Opportunity</h2>
+      <p class="text-sm text-slate-500">
+        Enter the details of your job application to track its progress.
+      </p>
+    </div>
+
+    <div class="p-8">
+      <form [formGroup]="addJobForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label
+              for="companyName"
+              class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+              >Company Name</label
+            >
+            <input
+              type="text"
+              id="companyName"
+              formControlName="companyName"
+              placeholder="e.g. Google"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900 placeholder:text-slate-400"
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="role" class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+              >Role</label
+            >
+            <input
+              type="text"
+              id="role"
+              formControlName="role"
+              placeholder="e.g. Senior Developer"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900 placeholder:text-slate-400"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label for="status" class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+              >Current Status</label
+            >
+            <select
+              id="status"
+              formControlName="status"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900 appearance-none cursor-pointer"
+            >
+              <option value="">Select the status</option>
+              <option value="wishlist">Wishlist</option>
+              <option value="applied">Applied</option>
+              <option value="interview">Interview</option>
+              <option value="offer">Offer</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label
+              for="dateOfApplied"
+              class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+              >Date Applied</label
+            >
+            <input
+              type="date"
+              id="dateOfApplied"
+              formControlName="dateOfApplied"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900"
+            />
+            @if (
+              addJobForm.get('dateOfApplied')?.touched && addJobForm.get('dateOfApplied')?.invalid
+            ) {
+              @if (addJobForm.get('dateOfApplied')?.errors?.['invalidAppliedDate']) {
+                <p class=" text-xs font-medium text-red-500 flex items-center gap-1">
+
+                  Applied date cannot be in the future.
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="jobUrl" class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+            >Job Listing URL</label
+          >
+          <input
+            type="url"
+            id="jobUrl"
+            formControlName="jobUrl"
+            placeholder="https://linkedin.com/jobs/..."
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900 placeholder:text-slate-400"
+          />
+          @if (addJobForm.get('jobUrl')?.touched && addJobForm.get('jobUrl')?.invalid) {
+            @if (addJobForm.get('jobUrl')?.errors?.['pattern']) {
+              <p class=" text-xs font-medium text-red-500 flex items-center gap-1">
+               
+                Please enter a valid URL.
+              </p>
+            }
+          }
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="notes" class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+            >Personal Notes</label
+          >
+          <textarea
+            id="notes"
+            formControlName="notes"
+            rows="4"
+            placeholder="Key requirements, recruiter contact info, or thoughts..."
+            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all text-slate-900 placeholder:text-slate-400 resize-none"
+          ></textarea>
+        </div>
+
+        <div class="pt-4 flex flex-col md:flex-row gap-4 md:gap-6">
+          <button
+            type="submit"
+            [disabled]=" loading()"
+            class="cursor-pointer w-full py-3.5 bg-teal-900 hover:bg-teal-800 text-white font-medium rounded-xl shadow-lg shadow-slate-200 transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {{ loading() ? 'Saving...' : 'Save Job' }}
+          </button>
+          <button
+            type="button"
+            (click)="addJobForm.reset()"
+            class="cursor-pointer w-full py-3.5 bg-gray-500 hover:bg-gray-600 text-white font-medium rounded-xl shadow-lg shadow-slate-200 transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

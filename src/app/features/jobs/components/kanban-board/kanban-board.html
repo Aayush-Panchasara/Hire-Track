@@ -1,0 +1,81 @@
+<div class="min-h-screen bg-slate-50 p-8">
+  <div class="mb-8 max-w-350 mx-auto">
+    <app-stats-bar [jobs]="jobs()" class="block w-full bg-white rounded-xl shadow-sm border border-slate-200 p-3"></app-stats-bar>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-350 mx-auto items-start">
+    
+    <div (drop)="onDrop($event, 'wishlist')" (dragover)="onDragOver($event)" 
+         class="bg-slate-100/70 rounded-xl border border-slate-200 flex flex-col h-full min-h-[70vh]">
+      <div class="p-4 flex items-center justify-between border-b border-slate-200">
+        <h2 class="font-semibold text-slate-700 uppercase tracking-wider text-sm">Wishlist</h2>
+        <span class="bg-slate-200 text-slate-600 text-xs font-bold px-2.5 py-0.5 rounded-full">{{wishListJobs().length}}</span>
+      </div>
+      <div class="p-3 space-y-3 grow overflow-y-auto">
+        @for (job of wishListJobs(); track job.id) {
+          <div draggable="true" (dragstart)="onDragStart(job)" 
+               class="cursor-grab active:cursor-grabbing transform transition-transform hover:scale-[1.02]">
+            <app-job-item [job]="job" (deleteJobEvent)="deleteJob($event)"></app-job-item>
+          </div>
+        }@empty {
+          <p class="text-sm text-slate-500 italic">No applications yet. Drag and drop jobs here as you apply!</p>
+        }
+      </div>
+    </div>
+
+    <div (drop)="onDrop($event, 'applied')" (dragover)="onDragOver($event)" 
+         class="bg-slate-100/70 rounded-xl border border-slate-200 flex flex-col h-full min-h-[70vh]">
+      <div class="p-4 flex items-center justify-between border-b border-slate-200">
+        <h2 class="font-semibold text-blue-700 uppercase tracking-wider text-sm">Applied</h2>
+        <span class="bg-blue-100 text-blue-600 text-xs font-bold px-2.5 py-0.5 rounded-full">{{appliedJobs().length}}</span>
+      </div>
+      <div class="p-3 space-y-3 grow overflow-y-auto">
+        @for (job of appliedJobs(); track job.id) {
+          <div draggable="true" (dragstart)="onDragStart(job)" 
+               class="cursor-grab active:cursor-grabbing transform transition-transform hover:scale-[1.02]">
+            <app-job-item [job]="job" (deleteJobEvent)="deleteJob($event)"></app-job-item>
+          </div>
+        }@empty {
+          <p class="text-sm text-slate-500 italic">No applications yet. Drag and drop jobs here as you apply!</p>
+        }
+      </div>
+    </div>
+
+    <div (drop)="onDrop($event, 'interview')" (dragover)="onDragOver($event)" 
+         class="bg-slate-100/70 rounded-xl border border-slate-200 flex flex-col h-full min-h-[70vh]">
+      <div class="p-4 flex items-center justify-between border-b border-slate-200">
+        <h2 class="font-semibold text-purple-700 uppercase tracking-wider text-sm">Interview</h2>
+        <span class="bg-purple-100 text-purple-600 text-xs font-bold px-2.5 py-0.5 rounded-full">{{interviewJobs().length}}</span>
+      </div>
+      <div class="p-3 space-y-3 grow overflow-y-auto">
+        @for (job of interviewJobs(); track job.id) {
+          <div draggable="true" (dragstart)="onDragStart(job)" 
+               class="cursor-grab active:cursor-grabbing transform transition-transform hover:scale-[1.02]">
+            <app-job-item [job]="job" (deleteJobEvent)="deleteJob($event)"></app-job-item>
+          </div>
+        }@empty {
+          <p class="text-sm text-slate-500 italic">No applications yet. Drag and drop jobs here as you apply!</p>
+        }
+      </div>
+    </div>
+
+    <div (drop)="onDrop($event, 'offer')" (dragover)="onDragOver($event)" 
+         class="bg-slate-100/70 rounded-xl border border-slate-200 flex flex-col h-full min-h-[70vh]">
+      <div class="p-4 flex items-center justify-between border-b border-slate-200">
+        <h2 class="font-semibold text-emerald-700 uppercase tracking-wider text-sm">Offer</h2>
+        <span class="bg-emerald-100 text-emerald-600 text-xs font-bold px-2.5 py-0.5 rounded-full">{{offerJobs().length}}</span>
+      </div>
+      <div class="p-3 space-y-3 grow overflow-y-auto">
+        @for (job of offerJobs(); track job.id) {
+          <div draggable="true" (dragstart)="onDragStart(job)" 
+               class="cursor-grab active:cursor-grabbing transform transition-transform hover:scale-[1.02]">
+            <app-job-item [job]="job" (deleteJobEvent)="deleteJob($event)"></app-job-item>
+          </div>
+        }@empty {
+          <p class="text-sm text-slate-500 italic">No applications yet. Drag and drop jobs here as you apply!</p>
+        }
+      </div>
+    </div>
+
+  </div>
+</div>
